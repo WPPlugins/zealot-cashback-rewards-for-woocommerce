@@ -1,0 +1,126 @@
+/*
+ * Zealot Cashback Rewards: "Use my cashback" panel in the Cart and Checkout blocks.
+ *
+ * Selectors are deliberately two classes deep: themes style every <button> and
+ * button:hover, and those rules must not reshape the secondary buttons here.
+ */
+.wpz-cr-panel {
+	padding: 16px 0;
+}
+.wpz-cr-panel__title {
+	font-weight: 600;
+	margin-bottom: 0.25em;
+}
+.wpz-cr-panel p {
+	margin: 0 0 0.5em;
+}
+.wpz-cr-panel .wpz-cr-panel__form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: stretch;
+	margin: 0;
+}
+.wpz-cr-panel .wpz-cr-panel__input {
+	flex: 1 1 7em;
+	min-width: 0;
+	min-height: 2.75em;
+	margin: 0;
+	padding: 0.5em 0.75em;
+	border: 1px solid currentColor;
+	border-radius: 4px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	box-sizing: border-box;
+}
+.wpz-cr-panel .wpz-cr-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 2.75em;
+	margin: 0;
+	padding: 0.5em 1.25em;
+	border-radius: 999px;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.wpz-cr-panel .wpz-cr-btn--block {
+	flex: 1 1 100%;
+	width: 100%;
+}
+.wpz-cr-panel .wpz-cr-btn--small {
+	min-height: 2.25em;
+	padding: 0.3em 1em;
+	font-size: 0.875em;
+}
+/*
+ * Outlined secondary button: same look at rest, on hover and on focus.
+ * !important only because themes force their own button:hover background
+ * with !important (haironpoint's GeneratePress child theme does), which
+ * nothing else can outrank.
+ */
+.wpz-cr-panel button.wpz-cr-btn--secondary,
+.wpz-cr-panel button.wpz-cr-btn--secondary:hover,
+.wpz-cr-panel button.wpz-cr-btn--secondary:focus,
+.wpz-cr-panel button.wpz-cr-btn--secondary:active {
+	border: 1px solid currentColor !important;
+	background: transparent !important;
+	color: inherit !important;
+	box-shadow: none !important;
+	text-decoration: none;
+}
+.wpz-cr-panel button.wpz-cr-btn--secondary:hover,
+.wpz-cr-panel button.wpz-cr-btn--secondary:focus-visible {
+	background: rgba(0, 0, 0, 0.06) !important;
+	background: color-mix(in srgb, currentColor 8%, transparent) !important;
+}
+.wpz-cr-panel .wpz-cr-btn:focus-visible,
+.wpz-cr-panel .wpz-cr-panel__input:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+.wpz-cr-panel .wpz-cr-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+.wpz-cr-panel .wpz-cr-panel__using {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 0;
+}
+.wpz-cr-panel .wpz-cr-panel__earn {
+	margin: 0.75em 0 0;
+	font-size: 0.9em;
+}
+.wpz-cr-panel .wpz-cr-panel__error {
+	margin: 0.5em 0 0;
+	color: #cc1818;
+}
+/* The "Use" button keeps the theme's colours but matches the input's height. */
+.wpz-cr-panel button.wpz-cr-btn--primary {
+	min-height: 2.75em;
+	padding: 0.5em 1.5em;
+	border-radius: 999px;
+	line-height: 1.2;
+}
+/* "Log in" / "create an account": themes often style links like plain text. */
+.wpz-cr-panel .wpz-cr-panel__earn a {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.wpz-cr-panel .wpz-cr-panel__earn a:hover,
+.wpz-cr-panel .wpz-cr-panel__earn a:focus-visible {
+	text-decoration-thickness: 2px;
+}
